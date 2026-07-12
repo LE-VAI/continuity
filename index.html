@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The same idea, finally built · Continuity · VAI</title>
+    <meta
+      name="description"
+      content="A sparse continuity statement: the same mission since around 2013–2014, cleaner form, higher standard. Designesy craft. VAI signal."
+    />
+    <meta name="theme-color" content="#000000" id="theme-color" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="The same idea, finally built" />
+    <meta
+      property="og:description"
+      content="Form changed. Motive did not. Design as infrastructure, not decoration."
+    />
+    <meta property="og:url" content="https://le-vai.github.io/continuity/" />
+    <meta property="og:image" content="https://le-vai.github.io/continuity/assets/cover_a_og_1200x675.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The same idea, finally built" />
+    <meta
+      name="twitter:description"
+      content="Form changed. Motive did not. Design as infrastructure, not decoration."
+    />
+    <meta name="twitter:image" content="https://le-vai.github.io/continuity/assets/cover_a_og_1200x675.png" />
+    <link rel="canonical" href="https://le-vai.github.io/continuity/" />
+    <style>
+      :root,
+      html[data-mode="dark"] {
+        color-scheme: dark;
+        --paper: #000000;
+        --surface: #0a0a0a;
+        --surface-raised: #111111;
+        --surface-soft: rgba(255, 255, 255, 0.03);
+        --ink: #ffffff;
+        --muted: #a0a0a0;
+        --muted-dim: #6b6b6b;
+        --line: rgba(255, 255, 255, 0.12);
+        --line-strong: rgba(255, 255, 255, 0.22);
+        --line-faint: rgba(255, 255, 255, 0.06);
+        --signal: #ffc400;
+        --signal-ink: #000000;
+        --panel-a: #111111;
+        --panel-b: #16120a;
+        --chip: #1a1a1a;
+        --chip-active-bg: #ffc400;
+        --chip-active-ink: #000000;
+        --chip-idle-ink: #ffc400;
+        --note-bg: rgba(255, 255, 255, 0.04);
+        --toggle-track: #121212;
+        --toggle-border: rgba(255, 255, 255, 0.14);
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        --radius: 8px;
+        --radius-sm: 6px;
+        --maxw: 1080px;
+        --pad: clamp(1.1rem, 3.5vw, 2rem);
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+
+      html[data-mode="yellow"] {
+        color-scheme: light;
+        --paper: #ffc400;
+        --surface: #ffc400;
+        --surface-raised: #000000;
+        --surface-soft: rgba(0, 0, 0, 0.06);
+        --ink: #000000;
+        --muted: #281e00;
+        --muted-dim: #4a3800;
+        --line: rgba(0, 0, 0, 0.14);
+        --line-strong: rgba(0, 0, 0, 0.28);
+        --line-faint: rgba(0, 0, 0, 0.08);
+        --signal: #000000;
+        --signal-ink: #ffc400;
+        --panel-a: #111111;
+        --panel-b: #1a1608;
+        --chip: #1a1a1a;
+        --chip-active-bg: #ffc400;
+        --chip-active-ink: #000000;
+        --chip-idle-ink: #ffc400;
+        --note-bg: rgba(0, 0, 0, 0.06);
+        --toggle-track: #000000;
+        --toggle-border: rgba(0, 0, 0, 0.18);
+        --shadow: 0 14px 32px rgba(80, 55, 0, 0.22);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          -apple-system,
+          BlinkMacSystemFont,
+          "Inter",
+          "Segoe UI",
+          Arial,
+          Helvetica,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        letter-spacing: -0.003em;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition:
+          background-color 0.28s var(--ease),
+          color 0.28s var(--ease);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .site-shell {
+        width: min(100% - (var(--pad) * 2), var(--maxw));
+        margin: 0 auto;
+        padding: 0 0 3.5rem;
+      }
+
+      /* --- Topbar --- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s var(--ease);
+      }
+
+      .topbar.scrolled {
+        border-bottom-color: var(--line);
+      }
+
+      .topbar-inner {
+        width: min(100% - (var(--pad) * 2), var(--maxw));
+        margin: 0 auto;
+        min-height: 3.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 0.55rem;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        font-size: 1.05rem;
+      }
+
+      .brand-mark .dot {
+        color: var(--signal);
+      }
+
+      .brand-meta {
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .mode-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.22rem;
+        border: 1px solid var(--toggle-border);
+        border-radius: 999px;
+        background: var(--toggle-track);
+        flex-shrink: 0;
+      }
+
+      .mode-switch button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.42rem 0.72rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition:
+          background-color 0.18s var(--ease),
+          color 0.18s var(--ease);
+      }
+
+      .mode-switch button[aria-pressed="true"] {
+        background: var(--signal);
+        color: var(--signal-ink);
+      }
+
+      .mode-switch button:focus-visible {
+        outline: 2px solid var(--signal);
+        outline-offset: 2px;
+      }
+
+      /* --- Shared type --- */
+      .eyebrow {
+        margin: 0 0 0.7rem;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .section {
+        margin-top: clamp(2.5rem, 6vw, 4rem);
+      }
+
+      .section-title {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+
+      /* --- Hero --- */
+      .hero {
+        padding-top: clamp(1.5rem, 4vw, 2.75rem);
+      }
+
+      .hero-title {
+        margin: 0 0 1rem;
+        font-size: clamp(2.2rem, 7vw, 3.75rem);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+        max-width: 14ch;
+      }
+
+      .hero-lede {
+        margin: 0 0 0.85rem;
+        max-width: 40rem;
+        font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+        color: var(--muted);
+      }
+
+      .hero-claim {
+        margin: 0 0 1.5rem;
+        max-width: 36rem;
+        font-size: 1rem;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.6rem;
+        padding: 0.65rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line);
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        transition:
+          background-color 0.18s var(--ease),
+          border-color 0.18s var(--ease),
+          color 0.18s var(--ease);
+      }
+
+      .button.primary {
+        background: var(--signal);
+        color: var(--signal-ink);
+        border-color: transparent;
+      }
+
+      .button.ghost {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .button.ghost:hover {
+        border-color: var(--line-strong);
+        background: var(--surface-soft);
+      }
+
+      /* --- Pipeline --- */
+      .pipeline {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem 0.35rem;
+        padding: 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .pipeline-step {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .pipeline-label {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.9rem;
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        background: var(--chip);
+        color: var(--chip-idle-ink);
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .pipeline-step:last-child .pipeline-label {
+        background: var(--chip-active-bg);
+        color: var(--chip-active-ink);
+      }
+
+      html[data-mode="yellow"] .pipeline {
+        background: #000;
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      html[data-mode="yellow"] .pipeline-label {
+        background: #1a1a1a;
+        color: #ffc400;
+      }
+
+      html[data-mode="yellow"] .pipeline-step:last-child .pipeline-label {
+        background: #ffc400;
+        color: #000;
+      }
+
+      .pipeline-arrow {
+        width: 0.7rem;
+        height: 1px;
+        background: var(--muted-dim);
+        display: inline-block;
+      }
+
+      html[data-mode="yellow"] .pipeline-arrow {
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      /* --- Cards / pillars --- */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .card {
+        margin: 0;
+        padding: 1.15rem 1.15rem 1.2rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: none;
+        min-width: 0;
+      }
+
+      html[data-mode="yellow"] .card {
+        background: #000;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .card-kicker {
+        margin: 0 0 0.45rem;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--signal);
+      }
+
+      html[data-mode="yellow"] .card-kicker {
+        color: #ffc400;
+      }
+
+      .card h3 {
+        margin: 0 0 0.55rem;
+        font-size: clamp(1.05rem, 2vw, 1.2rem);
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+
+      html[data-mode="yellow"] .card h3 {
+        color: #fff;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      html[data-mode="yellow"] .card p {
+        color: #c8c8c8;
+      }
+
+      .card p + p {
+        margin-top: 0.65rem;
+      }
+
+      /* Quote cards */
+      .quote-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .quote-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        min-height: 100%;
+      }
+
+      .quote-card .body {
+        font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+        line-height: 1.4;
+        color: var(--ink);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      html[data-mode="yellow"] .quote-card .body {
+        color: #fff;
+      }
+
+      .quote-card .foot {
+        margin-top: auto;
+        padding-top: 0.75rem;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted-dim);
+      }
+
+      html[data-mode="yellow"] .quote-card .foot {
+        color: rgba(255, 196, 0, 0.75);
+      }
+
+      /* Two surfaces */
+      .split-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .surface-panel {
+        padding: 1.15rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: var(--panel-a);
+        min-width: 0;
+      }
+
+      .surface-panel.vai {
+        background: var(--panel-b);
+      }
+
+      html[data-mode="yellow"] .surface-panel {
+        background: #121212;
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      html[data-mode="yellow"] .surface-panel.vai {
+        background: #1a1608;
+      }
+
+      .surface-panel .label {
+        margin: 0 0 0.4rem;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .surface-panel.vai .label {
+        color: var(--signal);
+      }
+
+      html[data-mode="yellow"] .surface-panel .label {
+        color: #a0a0a0;
+      }
+
+      html[data-mode="yellow"] .surface-panel.vai .label {
+        color: #ffc400;
+      }
+
+      .surface-panel h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.08rem;
+        letter-spacing: -0.015em;
+        color: #fff;
+      }
+
+      .surface-panel p {
+        margin: 0;
+        color: #a0a0a0;
+        font-size: 0.94rem;
+      }
+
+      /* Article */
+      .article {
+        max-width: 42rem;
+      }
+
+      .article h2 {
+        margin: 2rem 0 0.55rem;
+        font-size: 1.12rem;
+        letter-spacing: -0.01em;
+      }
+
+      .article p {
+        margin: 0 0 0.9rem;
+        color: var(--muted);
+      }
+
+      .article p strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .close {
+        margin-top: 2rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .close p {
+        color: var(--ink);
+      }
+
+      .byline {
+        margin-top: 1.1rem;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .byline strong {
+        color: var(--ink);
+      }
+
+      .status-note {
+        margin-top: 1.1rem;
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line-faint);
+        background: var(--note-bg);
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      /* Optional OG strip (share visual only) */
+      .og-strip {
+        margin-top: 2.5rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #000;
+      }
+
+      .og-strip img {
+        width: 100%;
+      }
+
+      .og-caption {
+        margin: 0.55rem 0 0;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted-dim);
+      }
+
+      /* Footer */
+      .page-foot {
+        margin-top: 3rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.65rem 1.25rem;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .card-grid,
+        .quote-grid,
+        .split-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-title {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .brand-meta {
+          display: none;
+        }
+
+        .pipeline {
+          gap: 0.4rem;
+        }
+
+        .pipeline-arrow {
+          display: none;
+        }
+
+        .card,
+        .surface-panel {
+          padding: 1rem;
+        }
+
+        .hero-actions {
+          width: 100%;
+        }
+
+        .button {
+          flex: 1 1 auto;
+        }
+      }
+
+      @media (min-width: 901px) and (max-width: 1100px) {
+        .quote-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">vai<span class="dot">.</span></div>
+          <div class="brand-meta">Continuity · Preview</div>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" id="mode-dark" aria-pressed="true" data-mode="dark">Dark</button>
+          <button type="button" id="mode-yellow" aria-pressed="false" data-mode="yellow">Yellow</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-shell">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Continuity · Designesy · VAI</p>
+        <h1 class="hero-title" id="hero-title">The same idea, finally built.</h1>
+        <p class="hero-lede">
+          I have been carrying the same core idea since around 2013–2014: a place
+          where creators strengthen each other, and design is treated as
+          infrastructure, not decoration.
+        </p>
+        <p class="hero-claim">
+          The name shifted. The surfaces changed. The motive did not.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#sequence">Read the sequence</a>
+          <a class="button ghost" href="#article">Full statement</a>
+        </div>
+      </section>
+
+      <!-- Pipeline -->
+      <section class="pipeline" aria-label="Design intelligence pipeline">
+        <div class="pipeline-step"><span class="pipeline-label">Sources</span><span class="pipeline-arrow" aria-hidden="true"></span></div>
+        <div class="pipeline-step"><span class="pipeline-label">Principles</span><span class="pipeline-arrow" aria-hidden="true"></span></div>
+        <div class="pipeline-step"><span class="pipeline-label">Contracts</span><span class="pipeline-arrow" aria-hidden="true"></span></div>
+        <div class="pipeline-step"><span class="pipeline-label">Tools</span><span class="pipeline-arrow" aria-hidden="true"></span></div>
+        <div class="pipeline-step"><span class="pipeline-label">Artifacts</span></div>
+      </section>
+
+      <!-- Sequence as real cards -->
+      <section class="section" id="sequence" aria-labelledby="sequence-title">
+        <p class="eyebrow">Sequence</p>
+        <h2 class="section-title" id="sequence-title">Five moves. One through-line.</h2>
+        <div class="card-grid">
+          <article class="card">
+            <p class="card-kicker">01 · The constant</p>
+            <h3>Infrastructure, not decoration</h3>
+            <p>
+              Build systems that help people make better work, together, with
+              discipline. A hub. Mutual empowerment. Craft that can be reviewed,
+              reused, and improved.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">02 · Learning phases</p>
+            <h3>Accounted for. Not the product.</h3>
+            <p>
+              Young form. Public experiments. Failed brand shells. Direction not
+              always clean. The through-line held: keep the mission, raise the
+              standard, reduce the noise.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">03 · Form changed</p>
+            <h3>Containers moved. Motive held.</h3>
+            <p>
+              Accounts, labels, presentations evolved. What held: shared rules,
+              honest review, and portable craft over genius theater.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">04 · Factory posture</p>
+            <h3>Now the work has a factory.</h3>
+            <p>
+              Direction is clear. Publication deliberate. Cleanup is part of the
+              job, not a crisis. Continuity with higher resolution.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Two surfaces -->
+      <section class="section" aria-labelledby="surfaces-title">
+        <p class="eyebrow">05 · Two surfaces</p>
+        <h2 class="section-title" id="surfaces-title">One mission. Clean boundary.</h2>
+        <div class="split-grid">
+          <article class="surface-panel">
+            <p class="label">Designesy</p>
+            <h3>Institutional frame</h3>
+            <p>
+              Organization-first design intelligence for humane creative work.
+            </p>
+          </article>
+          <article class="surface-panel vai">
+            <p class="label">VAI</p>
+            <h3>Command signal</h3>
+            <p>
+              Research, pure design, and publishing that executes the principles
+              in public.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Quotes as real cards -->
+      <section class="section" aria-labelledby="quotes-title">
+        <p class="eyebrow">Signal lines</p>
+        <h2 class="section-title" id="quotes-title">Carry these.</h2>
+        <div class="quote-grid">
+          <article class="card quote-card">
+            <p class="card-kicker">Continuity · 01</p>
+            <p class="body">
+              The name shifted. The surfaces changed. The motive did not.
+            </p>
+            <p class="foot">The constant</p>
+          </article>
+          <article class="card quote-card">
+            <p class="card-kicker">Continuity · 02</p>
+            <p class="body">
+              Those phases are accounted for. They are not the product.
+            </p>
+            <p class="foot">Learning phases</p>
+          </article>
+          <article class="card quote-card">
+            <p class="card-kicker">Continuity · 03</p>
+            <p class="body">The idea is old. The factory is now.</p>
+            <p class="foot">Factory posture</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Full article -->
+      <section class="section article" id="article" aria-labelledby="article-title">
+        <p class="eyebrow">Full statement</p>
+        <h2 class="section-title" id="article-title">Sparse continuity</h2>
+
+        <h2>1. The constant</h2>
+        <p>
+          Designesy is not a rebrand of a mood. It is the long form of one
+          intention: build systems that help people make better work, together,
+          with discipline.
+        </p>
+        <p>
+          Even when the public form was incomplete, the center held. A hub.
+          Mutual empowerment. Craft that can be reviewed, reused, and improved.
+        </p>
+
+        <h2>2. Learning phases</h2>
+        <p>
+          There were learning phases. I was young, still forming the skills and
+          the fortitude the work required. I studied production and creative
+          graphics. I experimented in public. I made mistakes. Brand forms
+          failed. Direction was not always clean.
+        </p>
+        <p>Those phases are accounted for. They are not the product.</p>
+        <p>
+          What matters is the through-line: keep the mission, raise the
+          standard, reduce the noise.
+        </p>
+
+        <h2>3. What changed form</h2>
+        <p>
+          Over the years the packaging moved. Accounts, labels, and presentations
+          evolved. That is normal for work that outgrows its first containers.
+        </p>
+        <p>
+          What did not change is the reason to build: creators should not have to
+          invent quality alone. Shared rules, honest review, and portable craft
+          beat isolated genius theater.
+        </p>
+
+        <h2>4. What is different now</h2>
+        <p>Now the work has a factory.</p>
+        <p>
+          Direction is clear. The craft standard is design intelligence: sources
+          into principles, principles into contracts, contracts into tools, tools
+          into better designed work. Agents support the loop. Publication is
+          deliberate. Cleanup is part of the job, not a crisis.
+        </p>
+        <p>
+          This is not a relaunch speech. It is a continuity statement with higher
+          resolution.
+        </p>
+
+        <h2>5. Two surfaces, one mission</h2>
+        <p>
+          <strong>Designesy</strong> is the organization-first system: design
+          intelligence infrastructure for humane creative work.
+        </p>
+        <p>
+          <strong>VAI</strong> is the command-led contributor layer: research,
+          experimental content, pure design, and publishing that executes
+          Designesy principles in public.
+        </p>
+        <p>
+          I publish under both. Designesy holds the institutional frame. VAI
+          carries active signal. They are related on purpose. They are not mixed
+          into one muddy identity.
+        </p>
+
+        <h2>6. Building in public</h2>
+        <p>
+          We are still researching. We are still refining. Building in public
+          means showing the system as it hardens, not pretending the map is
+          finished.
+        </p>
+        <p>
+          Expect real artifacts: principles, contracts, review surfaces, and work
+          that can be inspected. Expect restraint. Expect yellow only when
+          something is active. Expect blue when the structure is speaking.
+        </p>
+
+        <div class="close">
+          <p><strong>The idea is old. The factory is now.</strong></p>
+          <p>Same mission. Cleaner form. Higher standard.</p>
+          <div class="byline">
+            <strong>Le Vain Bey</strong><br />
+            Contributor · VAI<br />
+            Designesy
+          </div>
+        </div>
+
+        <p class="status-note">
+          Public candidate only. Not approved for live post. First host path:
+          LE-VAI preview surface for X. Designesy org remains blue-led.
+        </p>
+      </section>
+
+      <!-- Share visual only -->
+      <section class="section" aria-label="Share image">
+        <p class="eyebrow">Share card</p>
+        <div class="og-strip">
+          <img
+            src="assets/cover_a_og_1200x675.png"
+            width="1200"
+            height="675"
+            alt="Open Graph cover: The same idea, finally built"
+          />
+        </div>
+        <p class="og-caption">OG / X share image · not the reading surface</p>
+      </section>
+
+      <footer class="page-foot">
+        <div>VAI · Continuity 0001</div>
+        <div>Dark default · Yellow address mode</div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var KEY = "vai-continuity-preview-mode";
+        var root = document.documentElement;
+        var themeMeta = document.getElementById("theme-color");
+        var darkBtn = document.getElementById("mode-dark");
+        var yellowBtn = document.getElementById("mode-yellow");
+        var topbar = document.getElementById("topbar");
+
+        function applyMode(mode) {
+          var next = mode === "yellow" ? "yellow" : "dark";
+          root.setAttribute("data-mode", next);
+          try {
+            localStorage.setItem(KEY, next);
+          } catch (e) {}
+          if (themeMeta) {
+            themeMeta.setAttribute("content", next === "yellow" ? "#FFC400" : "#000000");
+          }
+          if (darkBtn && yellowBtn) {
+            darkBtn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+            yellowBtn.setAttribute("aria-pressed", next === "yellow" ? "true" : "false");
+          }
+        }
+
+        var saved = null;
+        try {
+          saved = localStorage.getItem(KEY);
+        } catch (e) {}
+        applyMode(saved || "dark");
+
+        if (darkBtn) darkBtn.addEventListener("click", function () { applyMode("dark"); });
+        if (yellowBtn) yellowBtn.addEventListener("click", function () { applyMode("yellow"); });
+
+        if (topbar) {
+          function onScroll() {
+            if (window.scrollY > 24) topbar.classList.add("scrolled");
+            else topbar.classList.remove("scrolled");
+          }
+          window.addEventListener("scroll", onScroll, { passive: true });
+          onScroll();
+        }
+      })();
+    </script>
+  </body>
+</html>
