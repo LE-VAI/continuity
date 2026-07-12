@@ -11,4 +11,4 @@ Public LE-VAI preview for the Continuity statement.
 
 ## Status
 
-Public candidate surface for X / LE-VAI. Not a Designesy org page.
+Live Continuity host for X / LE-VAI thread 0001. Not a Designesy org page.
